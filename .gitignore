@@ -1,0 +1,86 @@
+# --- ML / medical image binaries (heavy, not source) ---
+*.nii
+*.nii.gz
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.ckpt
+*.weights
+*.npz
+*.dcm
+*.dicom
+
+# --- Python caches ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Virtual envs ---
+venv/
+.venv/
+env/
+.env
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Large data + outputs (not source) ---
+# Vendored third-party submodels (DiffBIR etc.) — too big to commit
+denoising/submodels/
+denoising/tmp_diffbir_slices/
+
+# Raw input data
+denoising/data/
+denoising/dataset/
+# The whole n2v/ subdir is itself a separate git repo with training data/models
+n2v/
+
+# pytorch-noise2void vendored repo (not part of paper)
+pytorch-noise2void/
+
+# Phantom dataset (large, not part of paper code)
+phantom_dataset/data*/
+
+# --- Results: exclude bulky NIfTI/checkpoints, keep figures + tables ---
+# (nii.gz, *.pt already globally excluded above)
+denoising/results/180kBq/
+denoising/results/2kBq/
+denoising/results/coregistration/
+denoising/results/gan2gan/
+denoising/results/n2v/
+denoising/results/n2v2/
+denoising/results/phase1_5_median/
+denoising/results/paper_sampler/
+denoising/results/paper_sampler_v2/
+
+# --- Logs / scratch ---
+*.log
+wget-log
+/tmp/
+nohup.out
+
+# --- Permit important artifacts ---
+# Keep report PDF + per-experiment figures + tables
+!**/figure_*.png
+!**/figure_*.pdf
+!**/*compare*.png
+!**/*compare*.pdf
+!**/*_cluster_maps.png
+!**/*overlay*.png
+!**/bland_altman*.png
+!**/tac_*.png
+!**/*.csv
+!**/*.md
+!**/*.json
+!denoising/results/report/

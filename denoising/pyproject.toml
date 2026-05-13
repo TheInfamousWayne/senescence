@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "denoising"
+version = "0.1.0"
+description = ""
+authors = ["vaibhav (wsic) <theinfamouswayne@gmail.om>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+nibabel = "^5.2.1"
+ipython = "^8.27.0"
+jupyter = "^1.1.1"
+nilearn = "^0.10.4"
+matplotlib = "^3.9.2"
+mpld3 = "^0.5.10"
+medpy = "^0.5.2"
+ipyvolume = "^0.6.3"
+numpy = "2.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

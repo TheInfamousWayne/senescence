@@ -1,0 +1,43 @@
+# Pip-only requirements file for the senescence-tracer denoising pipeline.
+#
+# Recommended: use environment.yml with conda instead (handles CUDA cleanly).
+# This file is for environments where conda isn't available.
+#
+#   python -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# CUDA: the torch wheel below is CPU-only. For GPU, replace with the
+# matching CUDA wheel from https://pytorch.org/get-started/locally/
+# (e.g. torch==2.0.1+cu117 with extra-index-url).
+
+# Core scientific Python
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2
+scikit-image==0.24.0
+scikit-learn==1.6.1
+pandas
+tqdm
+pillow
+
+# Deep learning
+torch==2.0.1
+
+# Medical imaging I/O
+nibabel==5.3.2
+pydicom==2.4.4
+pynrrd==1.1.3
+simpleitk==2.5.0
+
+# 3D Slicer interop (Segmentation files with embedded names + colors)
+slicerio==1.1.2
+
+# Cross-modality registration (used historically; optional)
+antspyx==0.6.3
+
+# PDF report generation
+reportlab==4.5.0
+
+# N2V baseline (Phase 0)
+csbdeep==0.8.1
